@@ -22,6 +22,7 @@ import DocumentsTab from "@/components/efileorder/DocumentsTab";
 import OrderDetailsTab from "@/components/efileorder/OrderDetailsTab";
 import { useRouter } from "next/navigation";
 import { CourtFeesTab } from "@/components/efileorder/CourtFeesTab";
+import { scrollToTop } from "@/utils/helper";
 
 export default function EfileOrder() {
     // const navigate = useNav();
@@ -81,7 +82,7 @@ export default function EfileOrder() {
                             <Tabs value={activeTab} onValueChange={(value) => {
                                 setActiveTab(value);
                                 // Scroll to top when changing tabs
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                                scrollToTop();
                             }} className="w-full">
                                 <TabsList className="grid w-full grid-cols-6 mb-6 bg-gray-100 !h-12">
                                     <TabsTrigger value="order-info">Order Info</TabsTrigger>
@@ -96,7 +97,7 @@ export default function EfileOrder() {
                                     <OrderInfoTab
                                         onNext={() => {
                                             setActiveTab("case-info");
-                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                            scrollToTop();
                                         }}
                                         efileOrderId={efileOrderId}
                                         setEfileOrderId={setEfileOrderId}
@@ -111,11 +112,11 @@ export default function EfileOrder() {
                                         efileOrderId={efileOrderId}
                                         onNext={() => {
                                             setActiveTab("participants");
-                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                            scrollToTop();
                                         }}
                                         onBack={() => {
                                             setActiveTab("order-info");
-                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                            scrollToTop();
                                         }}
                                         filingType={filingType}
                                     />
@@ -128,11 +129,11 @@ export default function EfileOrder() {
                                         selectedAccountId={selectedAccountId}
                                         onNext={() => {
                                             setActiveTab("documents");
-                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                            scrollToTop();
                                         }}
                                         onBack={() => {
                                             setActiveTab("case-info");
-                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                            scrollToTop();
                                         }}
                                     />
                                 </TabsContent>
@@ -142,11 +143,11 @@ export default function EfileOrder() {
                                         efileOrderId={efileOrderId}
                                         onNext={() => {
                                             setActiveTab("court-fees");
-                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                            scrollToTop();
                                         }}
                                         onBack={() => {
                                             setActiveTab("participants");
-                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                            scrollToTop();
                                         }}
                                     />
                                 </TabsContent>
@@ -156,11 +157,11 @@ export default function EfileOrder() {
                                         efileOrderId={efileOrderId}
                                         onNext={() => {
                                             setActiveTab("order-details");
-                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                            scrollToTop();
                                         }}
                                         onBack={() => {
                                             setActiveTab("documents");
-                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                            scrollToTop();
                                         }}
                                     />
                                 </TabsContent>
@@ -170,7 +171,7 @@ export default function EfileOrder() {
                                         efileOrderId={efileOrderId}
                                         onBack={() => {
                                             setActiveTab("court-fees");
-                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                            scrollToTop();
                                         }}
                                     />
                                 </TabsContent>

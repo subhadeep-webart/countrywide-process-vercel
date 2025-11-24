@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -449,7 +451,9 @@ const OrderInfoTab = ({ setFilingType, onNext }) => {
                     <AlertDialogFooter>
                         <AlertDialogCancel onClick={() => {
                             setShowFederalModal(false);
-                            window.location.href = '/court-filing-order';
+                            if (typeof window != "undefined") {
+                                window.location.href = '/court-filing-order';
+                            }
                         }}>
                             Continue with Court Filing Order
                         </AlertDialogCancel>

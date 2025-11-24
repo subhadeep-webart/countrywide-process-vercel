@@ -1,3 +1,4 @@
+"use client"
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Loader2, CheckCircle2, XCircle } from "lucide-react";

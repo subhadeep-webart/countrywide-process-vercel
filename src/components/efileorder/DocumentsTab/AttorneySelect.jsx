@@ -1,3 +1,4 @@
+"use client"
 import { useState, useMemo } from "react";
 import { Check, HelpCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";

@@ -1,3 +1,4 @@
+"use client"
 import { GripVertical, FileText, Trash2, Edit2 } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -8,7 +9,11 @@ import AttorneySelect from "./AttorneySelect";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { cn } from "@/lib/utils";
-import DocumentPreviewModal from "./DocumentPreviewModal";
+import dynamic from "next/dynamic";
+const DocumentPreviewModal = dynamic(
+  () => import("./DocumentPreviewModal"),
+  { ssr: false }
+);
 
 export default function DocumentCard({
   document,
@@ -19,7 +24,7 @@ export default function DocumentCard({
   onEdit
 }) {
   const [showPreview, setShowPreview] = useState(false);
-  
+
   const {
     attributes,
     listeners,
@@ -64,9 +69,9 @@ export default function DocumentCard({
   const attorneyName = getAttorneyName(document.filed_by_attorney_id);
 
   return (
-    <Card 
-      ref={setNodeRef} 
-      style={style} 
+    <Card
+      ref={setNodeRef}
+      style={style}
       className={cn(
         "p-3 transition-colors",
         allComplete ? "border-2 border-purple-200" : "border-2 border-red-500"
@@ -106,7 +111,7 @@ export default function DocumentCard({
               COMPLETED
             </span>
           )}
-          
+
           {onEdit && (
             <Button
               variant="ghost"
@@ -118,7 +123,7 @@ export default function DocumentCard({
               <Edit2 className="h-3 w-3" />
             </Button>
           )}
-          
+
           <Button
             variant="ghost"
             size="icon"
