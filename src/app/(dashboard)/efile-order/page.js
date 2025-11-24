@@ -21,6 +21,7 @@ import CaseParticipantsTab from "@/components/efileorder/CaseParticipantsTab";
 import DocumentsTab from "@/components/efileorder/DocumentsTab";
 import OrderDetailsTab from "@/components/efileorder/OrderDetailsTab";
 import { useRouter } from "next/navigation";
+import { CourtFeesTab } from "@/components/efileorder/CourtFeesTab";
 
 export default function EfileOrder() {
     // const navigate = useNav();
@@ -29,6 +30,8 @@ export default function EfileOrder() {
     const { isCollapsed } = useSidebar();
     const [activeTab, setActiveTab] = useState("order-info");
     const [efileOrderId, setEfileOrderId] = useState(null);
+    const [filingType, setFilingType] = useState(null);
+    const [selectedAccountId, setSelectedAccountId] = useState("123")
 
     const handleSaveDraft = () => {
         toast({
@@ -75,51 +78,100 @@ export default function EfileOrder() {
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
-                            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                                <TabsList className="grid w-full grid-cols-5 mb-6">
+                            <Tabs value={activeTab} onValueChange={(value) => {
+                                setActiveTab(value);
+                                // Scroll to top when changing tabs
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }} className="w-full">
+                                <TabsList className="grid w-full grid-cols-6 mb-6 bg-gray-100 !h-12">
                                     <TabsTrigger value="order-info">Order Info</TabsTrigger>
                                     <TabsTrigger value="case-info">Case Info</TabsTrigger>
                                     <TabsTrigger value="participants">Case Participants</TabsTrigger>
                                     <TabsTrigger value="documents">Documents</TabsTrigger>
+                                    <TabsTrigger value="court-fees">Court Fees</TabsTrigger>
                                     <TabsTrigger value="order-details">Order Details</TabsTrigger>
                                 </TabsList>
 
                                 <TabsContent value="order-info" className="space-y-4">
                                     <OrderInfoTab
-                                        onNext={() => setActiveTab("case-info")}
+                                        onNext={() => {
+                                            setActiveTab("case-info");
+                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                        }}
                                         efileOrderId={efileOrderId}
                                         setEfileOrderId={setEfileOrderId}
+                                        setFilingType={setFilingType}
+                                        selectedAccountId={selectedAccountId}
+                                        setSelectedAccountId={setSelectedAccountId}
                                     />
                                 </TabsContent>
 
                                 <TabsContent value="case-info" className="space-y-4">
                                     <CaseInfoTab
                                         efileOrderId={efileOrderId}
-                                        onNext={() => setActiveTab("participants")}
-                                        onBack={() => setActiveTab("order-info")}
+                                        onNext={() => {
+                                            setActiveTab("participants");
+                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                        }}
+                                        onBack={() => {
+                                            setActiveTab("order-info");
+                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                        }}
+                                        filingType={filingType}
                                     />
                                 </TabsContent>
 
                                 <TabsContent value="participants" className="space-y-4">
                                     <CaseParticipantsTab
                                         efileOrderId={efileOrderId}
-                                        onNext={() => setActiveTab("documents")}
-                                        onBack={() => setActiveTab("case-info")}
+                                        filingType={filingType}
+                                        selectedAccountId={selectedAccountId}
+                                        onNext={() => {
+                                            setActiveTab("documents");
+                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                        }}
+                                        onBack={() => {
+                                            setActiveTab("case-info");
+                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                        }}
                                     />
                                 </TabsContent>
 
                                 <TabsContent value="documents" className="space-y-4">
                                     <DocumentsTab
                                         efileOrderId={efileOrderId}
-                                        onNext={() => setActiveTab("order-details")}
-                                        onBack={() => setActiveTab("participants")}
+                                        onNext={() => {
+                                            setActiveTab("court-fees");
+                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                        }}
+                                        onBack={() => {
+                                            setActiveTab("participants");
+                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                        }}
+                                    />
+                                </TabsContent>
+
+                                <TabsContent value="court-fees" className="space-y-4">
+                                    <CourtFeesTab
+                                        efileOrderId={efileOrderId}
+                                        onNext={() => {
+                                            setActiveTab("order-details");
+                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                        }}
+                                        onBack={() => {
+                                            setActiveTab("documents");
+                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                        }}
                                     />
                                 </TabsContent>
 
                                 <TabsContent value="order-details" className="space-y-4">
                                     <OrderDetailsTab
                                         efileOrderId={efileOrderId}
-                                        onBack={() => setActiveTab("documents")}
+                                        onBack={() => {
+                                            setActiveTab("court-fees");
+                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                        }}
                                     />
                                 </TabsContent>
                             </Tabs>

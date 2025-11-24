@@ -1,233 +1,3 @@
-export const CALIFORNIA_COUNTIES = [
-    "Alameda", "Butte", "Calaveras", "Colusa", "Contra Costa", "El Dorado",
-    "Fresno", "Glenn", "Imperial", "Inyo", "Kern", "Kings", "Lake",
-    "Los Angeles", "Madera", "Marin", "Mariposa", "Mendocino", "Merced",
-    "Mono", "Monterey", "Napa", "Nevada", "Orange", "Placer", "Riverside",
-    "Sacramento", "San Benito", "San Bernardino", "San Diego", "San Francisco",
-    "San Luis Obispo", "San Mateo", "Santa Barbara", "Santa Clara", "Santa Cruz",
-    "Siskiyou", "Solano", "Sonoma", "Stanislaus", "Sutter", "Tehama", "Tulare",
-    "Ventura", "Yolo", "Yuba"
-];
-
-export const CASE_CATEGORIES = [
-    { value: "Appellate", label: "Appellate", hideZip: false },
-    { value: "Civil Restraining Order", label: "Civil Restraining Order", hideZip: true },
-    { value: "Civil Limited", label: "Civil Limited", hideZip: false },
-    { value: "Civil Unlimited", label: "Civil Unlimited", hideZip: false },
-    { value: "Family", label: "Family", hideZip: true },
-    { value: "Family – DCSS", label: "Family – DCSS", hideZip: true },
-    { value: "Juvenile Dependency", label: "Juvenile Dependency", hideZip: true },
-    { value: "Probate", label: "Probate", hideZip: true },
-    { value: "Probate Mental Health", label: "Probate Mental Health", hideZip: true },
-    { value: "Small Claims", label: "Small Claims", hideZip: false }
-];
-
-export const CASE_TYPES = {
-    "Appellate": [
-        "Appeal - Civil",
-        "Appeal - Criminal",
-        "Appeal - Family Law",
-        "Appeal - Juvenile",
-        "Writ Petition"
-    ],
-    "Civil Restraining Order": [
-        "Civil Harassment",
-        "Workplace Violence",
-        "Private Postsecondary School Violence",
-        "Elder or Dependent Adult Abuse"
-    ],
-    "Civil Limited": [
-        "Asbestos",
-        "Auto - Personal Injury/Property Damage/Wrongful Death",
-        "Breach of Contract/Warranty",
-        "Business Tort/Unfair Business Practice",
-        "Civil Rights",
-        "Collections",
-        "Complaint",
-        "Declaratory Relief",
-        "Fraud",
-        "Insurance Coverage",
-        "Intellectual Property",
-        "Intentional Tort",
-        "Medical Malpractice",
-        "Other Employment",
-        "Other Personal Injury/Property Damage/Wrongful Death",
-        "Other PI/PD/WD",
-        "Professional Negligence - Other",
-        "Product Liability",
-        "Toxic Tort/Environmental",
-        "UDRP - Unlawful Detainer - Residential",
-        "UDCRE - Unlawful Detainer - Commercial/Retail/Eviction",
-        "Wrongful Eviction"
-    ],
-    "Civil Unlimited": [
-        "Asbestos",
-        "Auto - Personal Injury/Property Damage/Wrongful Death",
-        "Breach of Contract/Warranty",
-        "Business Tort/Unfair Business Practice",
-        "Civil Rights",
-        "Collections",
-        "Complaint",
-        "Declaratory Relief",
-        "Fraud",
-        "Insurance Coverage",
-        "Intellectual Property",
-        "Intentional Tort",
-        "Medical Malpractice",
-        "Other Employment",
-        "Other Personal Injury/Property Damage/Wrongful Death",
-        "Other PI/PD/WD",
-        "Professional Negligence - Other",
-        "Product Liability",
-        "Toxic Tort/Environmental",
-        "UDRP - Unlawful Detainer - Residential",
-        "UDCRE - Unlawful Detainer - Commercial/Retail/Eviction",
-        "Wrongful Eviction"
-    ],
-    "Family": [
-        "Dissolution (Divorce)",
-        "Legal Separation",
-        "Nullity",
-        "Paternity",
-        "Custody and Support",
-        "Domestic Violence Prevention",
-        "Adoption",
-        "Guardianship",
-        "Name Change",
-        "Other Family Law"
-    ],
-    "Family – DCSS": [
-        "Child Support Establishment",
-        "Child Support Modification",
-        "Child Support Enforcement",
-        "Spousal Support",
-        "Medical Support"
-    ],
-    "Juvenile Dependency": [
-        "Dependency Petition",
-        "Termination of Parental Rights",
-        "Adoption",
-        "Guardianship"
-    ],
-    "Probate": [
-        "Decedent Estate",
-        "Guardianship",
-        "Conservatorship",
-        "Trust",
-        "Other Probate"
-    ],
-    "Probate Mental Health": [
-        "Conservatorship - LPS",
-        "Mental Health Treatment",
-        "Other Mental Health"
-    ],
-    "Small Claims": [
-        "Breach of Contract",
-        "Fraud",
-        "Personal Injury/Property Damage",
-        "Property Damage",
-        "Return of Security Deposit",
-        "Other Small Claims"
-    ]
-};
-
-export const PARTY_ROLES = [
-    { value: "Petitioner", label: "Petitioner" },
-    { value: "Respondent", label: "Respondent" },
-    { value: "Plaintiff", label: "Plaintiff" },
-    { value: "Defendant", label: "Defendant" },
-    { value: "Cross-Complainant", label: "Cross-Complainant" },
-    { value: "Cross-Defendant", label: "Cross-Defendant" },
-    { value: "Appellant", label: "Appellant" },
-    { value: "Respondent/Appellant", label: "Respondent/Appellant" },
-    { value: "Claimant", label: "Claimant" },
-    { value: "Guardian Ad Litem", label: "Guardian Ad Litem" },
-    { value: "Trustee", label: "Trustee" },
-    { value: "Executor", label: "Executor" },
-    { value: "Administrator", label: "Administrator" },
-    { value: "Conservator", label: "Conservator" },
-    { value: "Guardian", label: "Guardian" },
-    { value: "Minor", label: "Minor" },
-    { value: "Incompetent Person", label: "Incompetent Person" },
-    { value: "Intervenor", label: "Intervenor" },
-    { value: "Real Party in Interest", label: "Real Party in Interest" },
-    { value: "Third Party", label: "Third Party" },
-    { value: "Amicus Curiae", label: "Amicus Curiae" },
-    { value: "Other", label: "Other" }
-];
-
-export const ALTERNATE_NAME_TYPES = [
-    { value: "AKA", label: "AKA (Also Known As)" },
-    { value: "Alias", label: "Alias" },
-    { value: "DBA", label: "DBA (Doing Business As)" },
-    { value: "ESA", label: "ESA" },
-    { value: "FDBA", label: "FDBA (Fictitious Doing Business As)" },
-    { value: "FKA", label: "FKA (Formerly Known As)" }
-];
-
-export const ORGANIZATION_TYPES = [
-    { value: "Other Commercial Entity", label: "Other Commercial Entity" },
-    { value: "Government Entity", label: "Government Entity" },
-    { value: "Trust", label: "Trust" }
-];
-
-export const SUFFIX_OPTIONS = [
-    "Jr.", "Sr.", "II", "III", "IV", "V", "Esq."
-];
-
-export const US_STATES = [
-    { value: "AL", label: "Alabama" },
-    { value: "AK", label: "Alaska" },
-    { value: "AZ", label: "Arizona" },
-    { value: "AR", label: "Arkansas" },
-    { value: "CA", label: "California" },
-    { value: "CO", label: "Colorado" },
-    { value: "CT", label: "Connecticut" },
-    { value: "DE", label: "Delaware" },
-    { value: "FL", label: "Florida" },
-    { value: "GA", label: "Georgia" },
-    { value: "HI", label: "Hawaii" },
-    { value: "ID", label: "Idaho" },
-    { value: "IL", label: "Illinois" },
-    { value: "IN", label: "Indiana" },
-    { value: "IA", label: "Iowa" },
-    { value: "KS", label: "Kansas" },
-    { value: "KY", label: "Kentucky" },
-    { value: "LA", label: "Louisiana" },
-    { value: "ME", label: "Maine" },
-    { value: "MD", label: "Maryland" },
-    { value: "MA", label: "Massachusetts" },
-    { value: "MI", label: "Michigan" },
-    { value: "MN", label: "Minnesota" },
-    { value: "MS", label: "Mississippi" },
-    { value: "MO", label: "Missouri" },
-    { value: "MT", label: "Montana" },
-    { value: "NE", label: "Nebraska" },
-    { value: "NV", label: "Nevada" },
-    { value: "NH", label: "New Hampshire" },
-    { value: "NJ", label: "New Jersey" },
-    { value: "NM", label: "New Mexico" },
-    { value: "NY", label: "New York" },
-    { value: "NC", label: "North Carolina" },
-    { value: "ND", label: "North Dakota" },
-    { value: "OH", label: "Ohio" },
-    { value: "OK", label: "Oklahoma" },
-    { value: "OR", label: "Oregon" },
-    { value: "PA", label: "Pennsylvania" },
-    { value: "RI", label: "Rhode Island" },
-    { value: "SC", label: "South Carolina" },
-    { value: "SD", label: "South Dakota" },
-    { value: "TN", label: "Tennessee" },
-    { value: "TX", label: "Texas" },
-    { value: "UT", label: "Utah" },
-    { value: "VT", label: "Vermont" },
-    { value: "VA", label: "Virginia" },
-    { value: "WA", label: "Washington" },
-    { value: "WV", label: "West Virginia" },
-    { value: "WI", label: "Wisconsin" },
-    { value: "WY", label: "Wyoming" }
-];
-
 export const ALL_ACCOUNTS = [
     {
         "id": "82cb9438-5e18-4fbe-a5b1-13be5b08a014",
@@ -251,7 +21,454 @@ export const ALL_ACCOUNTS = [
         "status": "Active"
     }
 ]
+
+// eFiling Constants and Data
+
+export const CALIFORNIA_COUNTIES = [
+  "Alameda", "Butte", "Calaveras", "Colusa", "Contra Costa", "El Dorado",
+  "Fresno", "Glenn", "Imperial", "Inyo", "Kern", "Kings", "Lake",
+  "Los Angeles", "Madera", "Marin", "Mariposa", "Mendocino", "Merced",
+  "Mono", "Monterey", "Napa", "Nevada", "Orange", "Placer", "Riverside",
+  "Sacramento", "San Benito", "San Bernardino", "San Diego", "San Francisco",
+  "San Luis Obispo", "San Mateo", "Santa Barbara", "Santa Clara", "Santa Cruz",
+  "Siskiyou", "Solano", "Sonoma", "Stanislaus", "Sutter", "Tehama", "Tulare",
+  "Ventura", "Yolo", "Yuba"
+];
+
+export const CASE_CATEGORIES = [
+  { value: "Appellate", label: "Appellate", hideZip: false },
+  { value: "Civil Restraining Order", label: "Civil Restraining Order", hideZip: true },
+  { value: "Civil Limited", label: "Civil Limited", hideZip: false },
+  { value: "Civil Unlimited", label: "Civil Unlimited", hideZip: false },
+  { value: "Family", label: "Family", hideZip: true },
+  { value: "Family – DCSS", label: "Family – DCSS", hideZip: true },
+  { value: "Juvenile Dependency", label: "Juvenile Dependency", hideZip: true },
+  { value: "Probate", label: "Probate", hideZip: true },
+  { value: "Probate Mental Health", label: "Probate Mental Health", hideZip: true },
+  { value: "Small Claims", label: "Small Claims", hideZip: false }
+];
+
+export const CASE_TYPES = {
+  "Appellate": [
+    "Appellate Division Pre-Appeal Motion",
+    "Petition for Writ - Habeous Corpus",
+    "Petition for Writ - Mandate",
+    "Petition for Writ - Other"
+  ],
+  "Civil Restraining Order": [
+    "Civil Harrassment Prevention",
+    "Gun Violence Restraining Order",
+    "School Violence Prevention",
+    "Workplace Violence Prevention"
+  ],
+  "Civil Limited": [
+    "Abstract of Judgment",
+    "Administrative Agency Award ( not unpaid Taxws )",
+    "Administrative Hearing",
+    "Antitrust/Trade Regulation",
+    "Asbestos Property Damage",
+    "Asset Forfeiture Case",
+    "Breach of Rental /Lease Contract (COVID-19 Rental Debt)",
+    "Breach of Rental/Lease Contract (not unlawful detainer or wrongful eviction)",
+    "Civil Rights/Discrimination",
+    "Claims Involving Mass Tort",
+    "Collections Case - COVID-19 Rental Debt",
+    "Collections Case - Purchased Debt (Charged Off Consumer Debt Purchased on or after January 1, 2014)",
+    "Collections Case - Seller Plaintiff",
+    "Construction Accidents",
+    "Construction Defect",
+    "Contract/Warranty Breach - Seller Plaintiff (no fraud/negligence)",
+    "Contractual Fraud",
+    "Defamation (slander/libel)",
+    "Elder Abuse/Dependent Adult Abuse Case",
+    "Elder/Dependent Adult Abuse/ Claims against Skilled Nursing Facility",
+    "Eminent Domain/Condemnation",
+    "Fraud (no contract)",
+    "Injunctive Relief Only (not domestic/harassment)",
+    "Insurance Coverage (not complex)",
+    "Intentional Bodily Injury/Property Damage/Wrongful Death (e.g., assault, battery, vandelism, etc.)",
+    "Intentional Conduct - Sexual Abuse Case (in any form)",
+    "Intentional Infliction of Emotional Distress",
+    "Landlord-Tenant Habitability (e.g., bed bugs, mold, etc.)",
+    "Legal Malpractice",
+    "Medical Malpractice - Physicians & Surgeons",
+    "Mortgage Foreclosure",
+    "Motor Vehicle - Personal Injury/Property Damage/Wrongful Death)",
+    "Negligent Breach of Contract/Warranty (no fraud)",
+    "Other Breach of Contract/Warranty (not fraud or negligence)",
+    "Other Civil Petition",
+    "Other Commercial Complaint (non-tort/non-complex)",
+    "Other Commercial/Business Tort (not fraud/ breach of contract)",
+    "Other Complaint (non-tort/non-complex)",
+    "Other Contract Dispute (not breach/insurance/fraud/negligence)",
+    "Other Employment Complaint Case",
+    "Other Enforcement of Judgment Case",
+    "Other Non-Personal Injury/Property Damage tort",
+    "Other Personal Injury/Property Damage/Wrongful Death",
+    "Other Professional Health Care Malpractice",
+    "Other Professional Malpractice (not medical or legal)",
+    "Other Promissory Note/Collections Case",
+    "Other Real Property (not eminent domain, landlord/tenant, foreclosure)",
+    "Other Writ /Judicial Review",
+    "Parking Appeal",
+    "Personal Injury/Property Damage/Wrongful Death - Uninsured Motorist",
+    "Petition to Compel/Confirm/Vacate Arbitration",
+    "Petition/Certificate for Entry Judgment on Unpaid Tax",
+    "PI Other -DO NOT USE (General Jurisdiction)",
+    "Premise Liability (e.g., dangerous conditions of property, slip/trip anf fall, dog attack etc.)",
+    "Product Liability – Song-Beverly Consumer Warranty Act (Lemon law)",
+    "Quiet Title",
+    "Securities Litigation Case",
+    "Sister State Judgment",
+    "Tortious Interference",
+    "Unlawful Detainer - Drugs",
+    "Unlawful Detainer - Post-Foreclosure",
+    "Unlawful Detainer/Commercial (not drugs or wrongful eviction)",
+    "Unlawful Detainer/Residential (not drugs or wrongful eviction)",
+    "Wrongful Eviction Case",
+    "Wrongful Termination"
+  ],
+  "Civil Unlimited": [
+    "Abstract of Judgment",
+    "Administrative Agency Award ( not unpaid Taxws )",
+    "Antitrust/Trade Regulation",
+    "Asbestos Property Damage",
+    "Asbestos- Personal Injury/Wrongful Death",
+    "Asset Forfeiture Case",
+    "Breach of Rental /Lease Contract (COVID-19 Rental Debt)",
+    "Breach of Rental/Lease Contract (not unlawful detainer or wrongful eviction)",
+    "Civil Harassment with Damages",
+    "Civil Rights/Discrimination",
+    "Claims Involving Mass Tort",
+    "Collections Case - COVID-19 Rental Debt",
+    "Collections Case - Purchased Debt (Charged Off Consumer Debt Purchased on or after January 1, 2014)",
+    "Collections Case - Seller Plaintiff",
+    "Construction Accidents",
+    "Construction Defect",
+    "Contract/Warranty Breach - Seller Plaintiff (no fraud/negligence)",
+    "Contractual Fraud",
+    "Declaratory Relief Only",
+    "Defamation (slander/libel)",
+    "Elder Abuse/Dependent Adult Abuse Case",
+    "Elder/Dependent Adult Abuse/ Claims against Skilled Nursing Facility",
+    "Election Contest",
+    "Eminent Domain/Condemnation",
+    "Fraud (no contract)",
+    "Injunctive Relief Only (not domestic/harassment)",
+    "Insurance Coverage (not complex)",
+    "Insurance Coverage/Subrogation (complex case only)",
+    "Intentional Bodily Injury/Property Damage/Wrongful Death (e.g., assault, battery, vandelism, etc.)",
+    "Intentional Conduct - Sexual Abuse Case (in any form)",
+    "Intentional Infliction of Emotional Distress",
+    "Labor Commissioner Appeals",
+    "Landlord-Tenant Habitability (e.g., bed bugs, mold, etc.)",
+    "Legal Malpractice",
+    "Medical Malpractice - Physicians & Surgeons",
+    "Mortgage Foreclosure",
+    "Motor Vehicle - Personal Injury/Property Damage/Wrongful Death)",
+    "Negligent Breach of Contract/Warranty (no fraud)",
+    "Other Breach of Contract/Warranty (not fraud or negligence)",
+    "Other Civil Petition",
+    "Other Commercial Complaint (non-tort/non-complex)",
+    "Other Commercial/Business Tort (not fraud/ breach of contract)",
+    "Other Complaint (non-tort/non-complex)",
+    "Other Contract Dispute (not breach/insurance/fraud/negligence)",
+    "Other Employment Complaint Case",
+    "Other Enforcement of Judgment Case",
+    "Other Non-Personal Injury/Property Damage tort",
+    "Other Personal Injury/Property Damage/Wrongful Death",
+    "Other Professional Health Care Malpractice",
+    "Other Professional Malpractice (not medical or legal)",
+    "Other Promissory Note/Collections Case",
+    "Other Real Property (not eminent domain, landlord/tenant, foreclosure)",
+    "Other Writ /Judicial Review",
+    "Partnership & Corporate Governance Case",
+    "Personal Injury/Property Damage/Wrongful Death - Uninsured Motorist",
+    "Petition for Change of Name/Change of Gender",
+    "Petition for Relief from Late Claim Law",
+    "Petition to Compel/Confirm/Vacate Arbitration",
+    "Petition/Certificate for Entry Judgment on Unpaid Tax",
+    "PI Other -DO NOT USE (General Jurisdiction)",
+    "Premise Liability (e.g., dangerous conditions of property, slip/trip anf fall, dog attack etc.)",
+    "Product Liability – Song-Beverly Consumer Warranty Act (Lemon law)",
+    "Product Liability (not asbestos or toxic/environmental)",
+    "Quiet Title",
+    "Racketeering (RICO) Case",
+    "Securities Litigation Case",
+    "Sister State Judgment",
+    "Tortious Interference",
+    "Toxic Tort/Environmental",
+    "Unlawful Detainer - Drugs",
+    "Unlawful Detainer - Post-Foreclosure",
+    "Unlawful Detainer/Commercial (not drugs or wrongful eviction)",
+    "Unlawful Detainer/Residential (not drugs or wrongful eviction)",
+    "Workplace Harassment with Damages",
+    "Writ - Administrative Mandamus",
+    "Writ - Mandamus on Limited Court Case Matter",
+    "Writ - Other Limited Court Case Review",
+    "Wrongful Eviction Case",
+    "Wrongful Termination"
+  ],
+  "Family": [
+    "Adoption: Dependent - Minor",
+    "Adoption: Dependent - Non-Minor Dependent",
+    "Adoption: FL - Adult (FAM)",
+    "Adoption: FL - Independent (FAM)",
+    "Adoption: FL - Agency - Domestic (FAM)",
+    "Adoption: FL - Agency - International - IR-3/IH-3 (FAM)",
+    "Adoption: FL - Agency - International - IR-4/IH-4 (FAM)",
+    "Adoption: FL - Step-Parent (FAM)",
+    "Approval of Minor's Contract",
+    "Consent for Minor to Marry/Establish Domestic Partnership",
+    "DCSS - UIFSA",
+    "Dept. of Child Support Services (DCSS)",
+    "Dissolution w/ Minor Children",
+    "Dissolution w/o Minor Children",
+    "DV Prevention w/ Minor Children",
+    "Elder/Dependent Adult Abuse Prevention",
+    "Elder/Dependent Adult Restraining Order Allowing Contact",
+    "Emancipation: FL (FAM)",
+    "Establish Parental Relationship",
+    "Habeas Corpus - Hague Convention",
+    "Joint Petition for Summary Dissolution",
+    "Legal Separation w/ Minor Children",
+    "Legal Separation w/o Minor Children",
+    "Non-Adoption: FL - Abandonment (FC7662 and FC7820)",
+    "Nullity w/ Minor Children",
+    "Nullity w/o Minor Children",
+    "Other Family Law",
+    "Reciprocal Case",
+    "Register Out-of-State or Tribal Protective/Restraining Order",
+    "Release of Confidential Marriage License/Certificate",
+    "Surrogacy"
+  ],
+  "Family – DCSS": [
+    "Adoption: Dependent - Minor",
+    "Adoption: Dependent - Non-Minor Dependent",
+    "Adoption: FL - Adult (FAM)",
+    "Adoption: FL - Independent (FAM)",
+    "Adoption: FL - Agency - Domestic (FAM)",
+    "Adoption: FL - Agency - International - IR-3/IH-3 (FAM)",
+    "Adoption: FL - Agency - International - IR-4/IH-4 (FAM)",
+    "Adoption: FL - Step-Parent (FAM)",
+    "Approval of Minor's Contract",
+    "Consent for Minor to Marry/Establish Domestic Partnership",
+    "DCSS - UIFSA",
+    "Dept. of Child Support Services (DCSS)",
+    "Dissolution w/ Minor Children",
+    "Dissolution w/o Minor Children",
+    "DV Prevention w/ Minor Children",
+    "Elder/Dependent Adult Abuse Prevention",
+    "Elder/Dependent Adult Restraining Order Allowing Contact",
+    "Emancipation: FL (FAM)",
+    "Establish Parental Relationship",
+    "Habeas Corpus - Hague Convention",
+    "Joint Petition for Summary Dissolution",
+    "Legal Separation w/ Minor Children",
+    "Legal Separation w/o Minor Children",
+    "Non-Adoption: FL - Abandonment (FC7662 and FC7820)",
+    "Nullity w/ Minor Children",
+    "Nullity w/o Minor Children",
+    "Other Family Law",
+    "Reciprocal Case",
+    "Register Out-of-State or Tribal Protective/Restraining Order",
+    "Release of Confidential Marriage License/Certificate",
+    "Surrogacy"
+  ],
+  "Juvenile Dependency": [
+    "Dependency: WIC 300 - Original",
+    "Dependency: WIC 387 - Supplemental (Pursuant to WIC 328)",
+    "Juvenile Reciprocal Case",
+    "Non-Minor Dependent: Juvenile Dependency - 388(e)(1)",
+    "Non-Minor Dependent: Juvenile Dependency - 388(f)"
+  ],
+  "Probate": [
+    "Conservatorship",
+    "Decedent's Estate",
+    "Guardianship",
+    "Limited Conservatorship",
+    "Minor's Compromise - Expedited",
+    "Minor's Compromise",
+    "Other Probate With At Least One Hearing",
+    "Other Probate With No Hearing",
+    "Roger S. Petition Hearing",
+    "Trust",
+    "WIC 5008(h)(1)(A) and (B) - Murphy Conservatorship",
+    "WIC 5008(h)(1)(B) - Murphy Conservatorship",
+    "WIC 5150 - Probable Cause Hearing",
+    "WIC 5250/5270 - Certification Review Hearing",
+    "WIC 5332 - Medication Capacity on WIC 5150",
+    "WIC 5346 - Assisted Outpatient Treatment",
+    "WIC 5350 - LPS Conservatorship",
+    "WIC 5972 - CARE ACT"
+  ],
+  "Probate Mental Health": [
+    "WIC 5008(h)(1)(A) and (B) - Murphy Conservatorship",
+    "WIC 5008(h)(1)(B) - Murphy Conservatorship",
+    "WIC 5346 - Assisted Outpatient Treatment",
+    "WIC 5350 - LPS Conservatorship",
+    "WIC 5972 - CARE ACT"
+  ],
+  "Small Claims": [
+    "Small Claims"
+  ]
+};
+
+export const JURISDICTIONAL_AMOUNTS = {
+  "Civil Limited": [
+    { value: "up_to_12500", label: "Up to $12,500" },
+    { value: "over_12500_to_35000", label: "Over $12,500 and up to $35,000" }
+  ],
+  "Civil Unlimited": [
+    { value: "up_to_12500", label: "Up to $12,500" },
+    { value: "over_12500_to_35000", label: "Over $12,500 and up to $35,000" }
+  ],
+  "Small Claims": [
+    { value: "up_to_1500", label: "Up to $1,500" },
+    { value: "1500_to_5000", label: "More than $1,500 but less than or equal to $5,000" },
+    { value: "5000_to_12500", label: "More than $5,000 but less than or equal to $12,500" }
+  ]
+};
+
+// Jurisdictional amounts for Case Initiation (includes additional "Over $35,000" for Civil Unlimited)
+export const JURISDICTIONAL_AMOUNTS_CASE_INITIATION = {
+  "Civil Limited": [
+    { value: "up_to_12500", label: "Up to $12,500" },
+    { value: "over_12500_to_35000", label: "Over $12,500 and up to $35,000" }
+  ],
+  "Civil Unlimited": [
+    { value: "up_to_12500", label: "Up to $12,500" },
+    { value: "over_12500_to_35000", label: "Over $12,500 and up to $35,000" },
+    { value: "over_35000", label: "Over $35,000" }
+  ],
+  "Small Claims": [
+    { value: "up_to_1500", label: "Up to $1,500" },
+    { value: "1500_to_5000", label: "More than $1,500 but less than or equal to $5,000" },
+    { value: "5000_to_12500", label: "More than $5,000 but less than or equal to $12,500" }
+  ]
+};
+
+export const PARTY_ROLES = [
+  { value: "Arrieta Claimant", label: "Arrieta Claimant" },
+  { value: "Assignee", label: "Assignee" },
+  { value: "Attorney", label: "Attorney" },
+  { value: "Claimant", label: "Claimant" },
+  { value: "Cross Complainant", label: "Cross Complainant" },
+  { value: "Cross Complainant in Intervention", label: "Cross Complainant in Intervention" },
+  { value: "Cross Defendant", label: "Cross Defendant" },
+  { value: "Cross Defendant in Intervention", label: "Cross Defendant in Intervention" },
+  { value: "Cross Plaintiff", label: "Cross Plaintiff" },
+  { value: "Custodian of Records", label: "Custodian of Records" },
+  { value: "Defendant", label: "Defendant" },
+  { value: "Defendant in Interpleader", label: "Defendant in Interpleader" },
+  { value: "Defendant in Intervention", label: "Defendant in Intervention" },
+  { value: "Interpleader", label: "Interpleader" },
+  { value: "Legacy Party", label: "Legacy Party" },
+  { value: "Non-Party", label: "Non-Party" },
+  { value: "Plaintiff", label: "Plaintiff" },
+  { value: "Plaintiff in Interpleader", label: "Plaintiff in Interpleader" },
+  { value: "Plaintiff in Intervention", label: "Plaintiff in Intervention" },
+  { value: "Real Party in Interest", label: "Real Party in Interest" },
+  { value: "Submitted By", label: "Submitted By" },
+  { value: "Witness", label: "Witness" },
+  { value: "Petitioner", label: "Petitioner" },
+  { value: "Respondent", label: "Respondent" },
+  { value: "Appellant", label: "Appellant" },
+  { value: "Respondent/Appellant", label: "Respondent/Appellant" },
+  { value: "Guardian Ad Litem", label: "Guardian Ad Litem" },
+  { value: "Trustee", label: "Trustee" },
+  { value: "Executor", label: "Executor" },
+  { value: "Administrator", label: "Administrator" },
+  { value: "Conservator", label: "Conservator" },
+  { value: "Guardian", label: "Guardian" },
+  { value: "Minor", label: "Minor" },
+  { value: "Incompetent Person", label: "Incompetent Person" },
+  { value: "Intervenor", label: "Intervenor" },
+  { value: "Third Party", label: "Third Party" },
+  { value: "Amicus Curiae", label: "Amicus Curiae" },
+  { value: "Other", label: "Other" }
+];
+
+export const ALTERNATE_NAME_TYPES = [
+  { value: "AKA", label: "AKA (Also Known As)" },
+  { value: "Alias", label: "Alias" },
+  { value: "DBA", label: "DBA (Doing Business As)" },
+  { value: "ESA", label: "ESA" },
+  { value: "FDBA", label: "FDBA (Fictitious Doing Business As)" },
+  { value: "FKA", label: "FKA (Formerly Known As)" }
+];
+
+export const ORGANIZATION_TYPES = [
+  { value: "Other Commercial Entity", label: "Other Commercial Entity" },
+  { value: "Government Entity", label: "Government Entity" },
+  { value: "Trust", label: "Trust" }
+];
+
+export const SUFFIX_OPTIONS = [
+  { value: "Jr.", label: "Jr." },
+  { value: "Sr.", label: "Sr." },
+  { value: "I", label: "I" },
+  { value: "II", label: "II" },
+  { value: "III", label: "III" },
+  { value: "IV", label: "IV" },
+  { value: "V", label: "V" },
+  { value: "Esq.", label: "Esq." }
+];
+
+export const US_STATES = [
+  { value: "AL", label: "Alabama" },
+  { value: "AK", label: "Alaska" },
+  { value: "AZ", label: "Arizona" },
+  { value: "AR", label: "Arkansas" },
+  { value: "CA", label: "California" },
+  { value: "CO", label: "Colorado" },
+  { value: "CT", label: "Connecticut" },
+  { value: "DE", label: "Delaware" },
+  { value: "FL", label: "Florida" },
+  { value: "GA", label: "Georgia" },
+  { value: "HI", label: "Hawaii" },
+  { value: "ID", label: "Idaho" },
+  { value: "IL", label: "Illinois" },
+  { value: "IN", label: "Indiana" },
+  { value: "IA", label: "Iowa" },
+  { value: "KS", label: "Kansas" },
+  { value: "KY", label: "Kentucky" },
+  { value: "LA", label: "Louisiana" },
+  { value: "ME", label: "Maine" },
+  { value: "MD", label: "Maryland" },
+  { value: "MA", label: "Massachusetts" },
+  { value: "MI", label: "Michigan" },
+  { value: "MN", label: "Minnesota" },
+  { value: "MS", label: "Mississippi" },
+  { value: "MO", label: "Missouri" },
+  { value: "MT", label: "Montana" },
+  { value: "NE", label: "Nebraska" },
+  { value: "NV", label: "Nevada" },
+  { value: "NH", label: "New Hampshire" },
+  { value: "NJ", label: "New Jersey" },
+  { value: "NM", label: "New Mexico" },
+  { value: "NY", label: "New York" },
+  { value: "NC", label: "North Carolina" },
+  { value: "ND", label: "North Dakota" },
+  { value: "OH", label: "Ohio" },
+  { value: "OK", label: "Oklahoma" },
+  { value: "OR", label: "Oregon" },
+  { value: "PA", label: "Pennsylvania" },
+  { value: "RI", label: "Rhode Island" },
+  { value: "SC", label: "South Carolina" },
+  { value: "SD", label: "South Dakota" },
+  { value: "TN", label: "Tennessee" },
+  { value: "TX", label: "Texas" },
+  { value: "UT", label: "Utah" },
+  { value: "VT", label: "Vermont" },
+  { value: "VA", label: "Virginia" },
+  { value: "WA", label: "Washington" },
+  { value: "WV", label: "West Virginia" },
+  { value: "WI", label: "Wisconsin" },
+  { value: "WY", label: "Wyoming" }
+];
+
 // Helper function to check if case type is Unlawful Detainer
 export function isUnlawfulDetainer(caseType) {
-    return caseType.includes("UDRP") || caseType.includes("UDCRE") || caseType.includes("Unlawful Detainer");
+  return caseType.includes("UDRP") || caseType.includes("UDCRE") || caseType.includes("Unlawful Detainer");
 }

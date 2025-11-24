@@ -18,7 +18,7 @@ const DashboardLayout = ({ children }) => {
                     <AppSidebar />
                     <SidebarInset>
                         {children}
-                        <DashboardFooter/>
+                        <DashboardFooter />
                     </SidebarInset>
                 </div>
             </SidebarProvider>

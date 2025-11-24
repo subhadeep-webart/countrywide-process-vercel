@@ -32,17 +32,17 @@ export const SIDEBAR_NAV_ITEMS = [
         roles: ["admin"],
         children: [
             { icon: FileText, label: "Admin Users", path: "#" },
-            { icon: FileText, label: "Account Users", path: "/users/accounts" },
-            { icon: FileText, label: "Vendors", path: "/vendors" },
+            { icon: FileText, label: "Account Users", path: "#" },
+            { icon: FileText, label: "Vendors", path: "#" },
         ]
     },
     {
         icon: DollarSign,
         label: "Finance",
-        path: "/finance",
+        path: "#",
         roles: ["admin"],
         children: [
-            { icon: FileText, label: "Open Credit Requests", path: "/credit-requests" },
+            { icon: FileText, label: "Open Credit Requests", path: "#" },
         ]
     },
     {
@@ -59,51 +59,51 @@ export const SIDEBAR_NAV_ITEMS = [
     {
         icon: FolderOpen,
         label: "Closed Order",
-        path: "/closed-order",
+        path: "#",
         roles: ["admin", "account", "vendor"],
         children: []
     },
     {
         icon: Clock,
         label: "Pending Order",
-        path: "/pending-order",
+        path: "#",
         roles: ["admin", "account", "vendor"],
         children: []
     },
     {
         icon: FileEdit,
         label: "Draft",
-        path: "/draft",
+        path: "#",
         roles: ["admin"],
         children: [
-            { icon: FileText, label: "View All Drafts", path: "/draft/all" },
+            { icon: FileText, label: "View All Drafts", path: "#" },
         ]
     },
     {
         icon: Inbox,
         label: "Incoming Order",
-        path: "/incoming-order",
+        path: "#",
         roles: ["admin", "vendor"],
         children: []
     },
     {
         icon: Inbox,
         label: "Submitted",
-        path: "/incoming-order",
+        path: "#",
         roles: ["account"],
         children: []
     },
     {
         icon: CheckCircle,
         label: "Executed Order",
-        path: "/executed-order",
+        path: "#",
         roles: ["admin", "account", "vendor"],
         children: []
     },
     {
         icon: Briefcase,
         label: "Manage Cases",
-        path: "/manage-cases",
+        path: "#",
         roles: ["admin", "account"],
         children: []
     },
@@ -143,4 +143,20 @@ export const DRAFT_ORDERS = [
     { id: "SD9485184", orderType: "Subpoena Form", caseNo: "785785785", status: "Draft" },
     { id: "SD9485183", orderType: "Subpoena Form", caseNo: "6545487982", status: "Draft" },
     { id: "SD9485182", orderType: "Subpoena Form", caseNo: "6918789787", status: "Draft" },
+];
+
+export const INTERPRETER_LANGUAGES = [
+    { value: "asl", label: "American Sign Language (ASL)" },
+    { value: "arabic", label: "Arabic" },
+    { value: "armenian-eastern", label: "Armenian (Eastern)" },
+    { value: "cantonese", label: "Cantonese" },
+    { value: "farsi", label: "Farsi (Persian)" },
+    { value: "filipino", label: "Filipino (Tagalog)" },
+    { value: "korean", label: "Korean" },
+    { value: "mandarin", label: "Mandarin" },
+    { value: "portuguese", label: "Portuguese" },
+    { value: "punjabi", label: "Punjabi (India)" },
+    { value: "russian", label: "Russian" },
+    { value: "spanish", label: "Spanish" },
+    { value: "vietnamese", label: "Vietnamese" },
 ];

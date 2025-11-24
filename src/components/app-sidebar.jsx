@@ -175,24 +175,24 @@ export function AppSidebar({
 }) {
   return (
     <Sidebar
-      className="top-(--header-height) h-[calc(100svh-var(--header-height))]!"
+      className="bg-sidebar top-(--header-height) h-[calc(100svh-var(--header-height))]!"
       collapsible="icon"
       {...props}>
-      <SidebarHeader>
+      <SidebarHeader className={"border-b-1 border-sidebar-border"}>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <div className="flex items-center justify-end border-b border-sidebar-border px-2 py-2">
+              <div className="flex items-center justify-end px-2 py-2">
                 <SidebarToggle />
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent className={"scrollbar-custom"}>
+      <SidebarContent className={"scrollbar-custom py-2"}>
         <NavMain items={SIDEBAR_NAV_ITEMS} />
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className={"border-t-1 border-sidebar-border"}>
         <NavUser user={data.user} />
       </SidebarFooter>
     </Sidebar>
