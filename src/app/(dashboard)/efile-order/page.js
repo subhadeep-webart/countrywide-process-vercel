@@ -65,10 +65,10 @@ export default function EfileOrder() {
                             </div>
                         </div>
 
-                        <Button onClick={handleSaveDraft} variant="outline">
+                        {/* <Button onClick={handleSaveDraft} variant="outline">
                             <Save className="h-4 w-4 mr-2" />
                             Save as Draft
-                        </Button>
+                        </Button> */}
                     </div>
 
                     <Card>
